@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Multimedia Living Lab</title>
+
+<style>
+  /* ================= GLOBAL / THEME ================= */
+  :root {
+    --bg: #0d1117;
+    --bg-alt: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #9da7b1;
+    --accent: #58a6ff;
+    --accent-2: #7ee787;
+    --accent-3: #f778ba;
+    --accent-4: #d29922;
+    --accent-5: #a371f7;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; } /* enables the hypertext smooth-scroll demo */
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(180deg, var(--bg-alt), var(--bg));
+    border-bottom: 1px solid var(--border);
+  }
+
+  header h1 {
+    font-size: 2.4rem;
+    margin: 0 0 10px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-5));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  header p { color: var(--text-dim); max-width: 600px; margin: 0 auto; }
+
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 25px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+
+  .zone-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .intro-text { color: var(--text-dim); margin-bottom: 25px; max-width: 700px; }
+
+  .demo-box {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+  }
+
+  code, .code-label {
+    background: #000;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85em;
+    color: var(--accent-2);
+  }
+
+  /* ================= ZONE 1: TEXT ================= */
+  .hypertext-demo a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent);
+    font-weight: 600;
+  }
+  .hypertext-demo a:hover { color: var(--accent-2); border-color: var(--accent-2); }
+
+  .type-sample h3 { font-size: 1.8rem; margin: 0 0 4px; }
+  .type-sample h4 { font-size: 1.2rem; margin: 0 0 12px; color: var(--text-dim); font-weight: 400; }
+
+  /* ================= ZONE 2: AUDIO ================= */
+  audio { width: 100%; }
+  .file-hint {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  /* ================= ZONE 3: IMAGE ================= */
+  .image-compare {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .image-card {
+    flex: 1 1 260px;
+    text-align: center;
+  }
+  .image-card h4 { margin-bottom: 10px; color: var(--accent-4); }
+  .raster-frame, .vector-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #000;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  /* Small raster image blown up via CSS to force visible pixelation */
+  .raster-frame img {
+    width: 500%;
+    image-rendering: pixelated;
+  }
+  .vector-frame svg { width: 90%; height: 90%; }
+
+  .zoom-controls { margin-top: 12px; }
+  .zoom-controls input[type=range] { width: 100%; }
+
+  /* ================= ZONE 4: VIDEO ================= */
+  video {
+    width: 100%;
+    border-radius: 8px;
+    background: #000;
+    border: 1px solid var(--border);
+  }
+
+  /* ================= ZONE 5: ANIMATION ================= */
+  #animCanvas {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    background: radial-gradient(circle at center, #111827, #05070a);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .anim-hint { margin-top: 10px; font-size: 0.9rem; color: var(--text-dim); }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ASSIGNMENT 2<br>EDWIN WANJAU<br>BSCIT-01-0013/2023</h1>
+  <p>An interactive, single-page demonstration of the five core multimedia elements: Text, Audio, Image, Video, and Animation — built with plain HTML5, CSS3, and vanilla JavaScript.</p>
+</header>
+
+<!-- ============================================================ -->
+<!-- ZONE 1: TEXT -->
+<!-- ============================================================ -->
+<section id="zone-text">
+  <h2>1. TEXT</h2>
+  <p>Text is a fundamental multimedia element.</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZONE 2: AUDIO -->
+<!-- ============================================================ -->
+<section id="zone-audio">
+  <h2><span class="zone-number">2</span> Audio</h2>
+  <p class="intro-text">This is an example of an audio.</p>
+
+  <div class="demo-box">
+    <audio src="sample-3s.mp3" controls></audio>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZONE 3: IMAGE -->
+<!-- ============================================================ -->
+<section id="zone-image">
+  <h2><span class="zone-number">3</span> Image</h2>
+  <p class="intro-text">
+    Images come in two families: <strong>raster</strong> graphics (a fixed grid of pixels, e.g. JPEG/PNG)
+    which lose quality when scaled up, and <strong>vector</strong> graphics (mathematical shapes, e.g. SVG)
+    which stay perfectly sharp at any size.
+  </p>
+
+  <div class="demo-box">
+    <div class="image-compare">
+      <div class="image-card">
+        <h4>Raster (pixelates on zoom)</h4>
+        <div class="raster-frame">
+          <!-- Tiny 8x8 checkerboard-style raster image, stretched via CSS to expose pixelation -->
+          <img id="rasterImg" alt="Raster demo graphic"
+               src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAABLDJVvAAAAJUlEQVQYV2NkYGD4z0AEYCJKI/6Bg4EBjMwGSb2ADQ0YmwOSHwHkTA4TXR6DHwAAAABJRU5ErkJggg==">
+        </div>
+      </div>
+      <div class="image-card">
+        <h4>Vector (always sharp)</h4>
+        <div class="vector-frame">
+          <!-- Inline SVG: mathematically defined, so it scales infinitely without blur -->
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="40" fill="#58a6ff"/>
+            <polygon points="50,20 65,50 35,50" fill="#7ee787"/>
+            <rect x="35" y="60" width="30" height="15" rx="4" fill="#f778ba"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="zoom-controls">
+      <label for="zoomSlider">Zoom level: <span id="zoomLabel">500%</span></label>
+      <input type="range" id="zoomSlider" min="100" max="1200" value="500" step="50">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZONE 4: VIDEO -->
+<!-- ============================================================ -->
+<section id="zone-video">
+  <h2><span class="zone-number">4</span> Video</h2>
+  <p class="intro-text">
+    Video combines sequential imagery with (optionally) synchronized audio to convey motion and time-based
+    narrative. The HTML5 <code>&lt;video&gt;</code> element plays it natively, with built-in controls
+    for play, pause, seek, and volume.
+  </p>
+
+  <div class="demo-box">
+    <video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" controls muted></video>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZONE 5: ANIMATION -->
+<!-- ============================================================ -->
+<section id="zone-animation">
+  <h2 id="animation-zone"><span class="zone-number">5</span> Animation</h2>
+  <p class="intro-text">
+    Animation is imagery that changes over time through code rather than pre-recorded frames — the engine
+    behind games, interactive UI, and data visualizations. Below, a glowing ball bounces around a
+    <code>&lt;canvas&gt;</code> element, redrawn ~60 times per second via
+    <code>requestAnimationFrame</code>. <strong>Click inside the canvas</strong> to give it a burst of
+    speed and a new color.
+  </p>
+
+  <div class="demo-box">
+    <canvas id="animCanvas" width="800" height="400"></canvas>
+    <p class="anim-hint">👆 Click anywhere on the canvas to boost the ball's speed and shift its glow color.</p>
+  </div>
+</section>
+
+<footer>
+  Built with plain HTML5, CSS3 &amp; vanilla JavaScript — no frameworks, no external libraries.
+</footer>
+
+<script>
+  /* ======================================================================
+     ZONE 3: IMAGE — zoom slider controls the raster image's scale so the
+     user can see pixelation appear, while the SVG next to it stays crisp.
+  ====================================================================== */
+  const zoomSlider = document.getElementById('zoomSlider');
+  const zoomLabel  = document.getElementById('zoomLabel');
+  const rasterImg  = document.getElementById('rasterImg');
+
+  zoomSlider.addEventListener('input', () => {
+    const val = zoomSlider.value;
+    zoomLabel.textContent = val + '%';
+    rasterImg.style.width = val + '%';
+  });
+
+  /* ======================================================================
+     ZONE 5: ANIMATION — a bouncing, glowing ball on a <canvas>.
+     - Uses requestAnimationFrame for smooth, efficient looping.
+     - Clicking inside the canvas speeds the ball up and changes its color,
+       demonstrating real-time, script-driven interactivity.
+  ====================================================================== */
+  const canvas = document.getElementById('animCanvas');
+  const ctx = canvas.getContext('2d');
+
+  // Keep the canvas's internal resolution matching its displayed size
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width;
+    canvas.height = 400; // fixed height for a consistent demo area
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  // Ball state
+  const ball = {
+    x: 100,
+    y: 100,
+    radius: 18,
+    dx: 3,
+    dy: 2.4,
+    color: '#58a6ff'
+  };
+
+  const colorPalette = ['#58a6ff', '#7ee787', '#f778ba', '#d29922', '#a371f7'];
+
+  function drawBall() {
+    ctx.save();
+    // Glow effect via shadow blur
+    ctx.shadowBlur = 25;
+    ctx.shadowColor = ball.color;
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+    ctx.fillStyle = ball.color;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function updateBall() {
+    // Bounce off left/right walls
+    if (ball.x + ball.radius > canvas.width || ball.x - ball.radius < 0) {
+      ball.dx *= -1;
+    }
+    // Bounce off top/bottom walls
+    if (ball.y + ball.radius > canvas.height || ball.y - ball.radius < 0) {
+      ball.dy *= -1;
+    }
+    ball.x += ball.dx;
+    ball.y += ball.dy;
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    updateBall();
+    drawBall();
+    requestAnimationFrame(animate); // continuous loop, synced to display refresh rate
+  }
+
+  // Interactive click: speed up the ball and cycle its glow color
+  canvas.addEventListener('click', (e) => {
+    // Boost velocity (capped so it doesn't spiral out of control)
+    const boost = 1.4;
+    ball.dx = Math.max(-14, Math.min(14, ball.dx * boost));
+    ball.dy = Math.max(-14, Math.min(14, ball.dy * boost));
+
+    // Pick a new random color from the palette (different from current)
+    let newColor;
+    do {
+      newColor = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+    } while (newColor === ball.color);
+    ball.color = newColor;
+  });
+
+  // Initialize
+  resizeCanvas();
+  animate();
+</script>
+
+</body>
+</html>
